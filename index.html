@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fc">
+  <title>计算机组成原理 · 学习记录</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: #222039;
+      background: #f7f7fc;
+      --muted: #64627a;
+      --accent: #5a3bc7;
+      --border: #e9e7f2;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    a { color: var(--accent); text-decoration: none; }
+    :focus-visible { outline: 3px solid #8367e4; outline-offset: 3px; }
+    :is(input, button) { font: inherit; }
+    button { cursor: pointer; }
+
+    .site-header { background: white; border-bottom: 1px solid var(--border); }
+    .header-content, main { width: min(calc(100% - 48px), 1120px); margin-inline: auto; }
+    .header-content { min-height: 65px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; white-space: nowrap; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #5b3cc4; color: white; }
+    .brand-mark::before { content: ""; width: 14px; height: 9px; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateY(-2px) rotate(-45deg); }
+    .course-link { padding: 8px 13px; border: 1px solid var(--border); border-radius: 8px; font-size: .875rem; font-weight: 650; white-space: nowrap; }
+    .course-link:hover, .watch-link:hover { background: #eeebff; }
+
+    main { padding-block: 30px 44px; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 238px;
+      display: flex;
+      align-items: center;
+      padding: 30px clamp(22px, 4.5vw, 56px);
+      border-radius: 24px;
+      color: white;
+      background: radial-gradient(ellipse at 88% 80%, #5942a6 0%, transparent 58%), linear-gradient(112deg, #201740, #372567);
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .course-series { margin: 0 0 10px; color: #dbceff; font-size: .875rem; font-weight: 650; letter-spacing: .08em; }
+    h1 { margin: 0; font-size: clamp(2rem, 5.1vw, 3.45rem); font-weight: 800; line-height: 1.13; letter-spacing: -.035em; }
+    .hero-description { margin: 15px 0 0; color: #eee7ff; line-height: 1.6; }
+    .course-meta { margin: 17px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: .875rem; color: #e0d4ff; font-variant-numeric: tabular-nums; }
+    .course-meta span + span::before { content: ""; display: inline-block; width: 4px; height: 4px; margin-inline-end: 12px; border-radius: 50%; background: currentColor; vertical-align: .17em; }
+
+    .hero-art {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 46%;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      background-image: radial-gradient(circle, #d3c6ff48 1px, transparent 1.5px);
+      background-size: 17px 17px;
+      mask-image: linear-gradient(to right, transparent 1%, black 31%);
+    }
+    .art-orbits {
+      position: absolute;
+      width: 218px;
+      aspect-ratio: 1;
+      border: 1px dashed #d7c8ff77;
+      border-radius: 50%;
+      box-shadow: 0 0 0 22px #e3d7ff0b, 0 0 0 44px #e3d7ff09;
+    }
+    .art-orbits::before, .art-orbits::after { content: ""; position: absolute; width: 8px; aspect-ratio: 1; border-radius: 50%; background: #edddff; box-shadow: 0 0 15px #dbbfff; }
+    .art-orbits::before { top: 17px; left: 38px; }
+    .art-orbits::after { bottom: 18px; right: 38px; }
+    .art-chip {
+      position: relative;
+      width: 124px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      transform: rotate(-13deg);
+      border: 1px solid #c5b2ff;
+      border-radius: 23px;
+      background: linear-gradient(145deg, #8a6fdb, #4b3594 70%);
+      box-shadow: 0 14px 24px #170c46a8, inset 0 0 18px #d9c8ff33;
+    }
+    .art-chip::before, .art-chip::after { content: ""; position: absolute; z-index: -1; border-radius: 4px; }
+    .art-chip::before { inset: -12px 22px; background: repeating-linear-gradient(to right, #a891ed 0 5px, transparent 5px 15px); }
+    .art-chip::after { inset: 22px -12px; background: repeating-linear-gradient(to bottom, #a891ed 0 5px, transparent 5px 15px); }
+    .chip-face { display: grid; place-items: center; width: 71px; aspect-ratio: 1; border: 1px solid #cabbffb0; border-radius: 16px; background: #30265c; }
+    .chip-face::before { content: ""; width: 26px; height: 15px; border: solid #e8dcff; border-width: 0 0 3px 3px; transform: translateY(-3px) rotate(-38deg); }
+
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-block: 16px 26px; }
+    .stat { min-width: 0; padding: 18px 20px; border: 1px solid var(--border); border-radius: 15px; background: white; }
+    .stat:first-child { background: #eeebff; border-color: #e7dfff; }
+    .stat-label { margin: 0; color: var(--muted); font-size: .875rem; font-weight: 650; }
+    .stat-value { margin: 7px 0 0; color: #2e214f; font-size: clamp(1.18rem, 2.65vw, 1.85rem); font-weight: 780; line-height: 1.3; font-variant-numeric: tabular-nums; }
+    .stat-total { color: var(--muted); font-size: .67em; font-weight: 550; white-space: nowrap; }
+    progress { display: block; width: 100%; height: 7px; margin-top: 11px; border: 0; border-radius: 99px; background: #ece9f7; accent-color: var(--accent); }
+    progress::-webkit-progress-bar { background: #ece9f7; border-radius: 99px; }
+    progress::-webkit-progress-value { background: var(--accent); border-radius: 99px; }
+    progress::-moz-progress-bar { background: var(--accent); border-radius: 99px; }
+    .storage-warning { margin: 0 0 15px; padding: 10px 14px; border-radius: 8px; background: #fff1d8; color: #6f4509; }
+    .sync-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 16px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 12px; background: white; }
+    .sync-summary { margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.5; }
+    .sync-summary strong { margin-inline-end: 8px; color: #322651; }
+    .sync-button { min-height: 36px; padding: 5px 12px; border: 1px solid #e5ddff; border-radius: 8px; background: #f3efff; color: var(--accent); font-size: .875rem; font-weight: 650; }
+    .sync-button:hover { background: #eeebff; }
+
+    .course-panel { border: 1px solid var(--border); border-radius: 18px; background: white; }
+    .panel-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; padding: 16px 20px; }
+    h2 { margin: 0; font-size: 1.3rem; line-height: 1.35; }
+    .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    .search-field { position: relative; display: flex; align-items: center; }
+    .search-field::before { content: ""; position: absolute; left: 12px; width: 12px; height: 12px; border: 1.5px solid #726c87; border-radius: 50%; pointer-events: none; }
+    .search-field::after { content: ""; position: absolute; left: 22px; top: calc(50% + 4px); width: 5px; height: 1.5px; transform: rotate(45deg); background: #726c87; pointer-events: none; }
+    #search { width: 219px; min-height: 42px; padding: 7px 10px 7px 33px; border: 1px solid var(--border); border-radius: 8px; background: #f9f8fd; color: inherit; }
+    #search::placeholder { color: #6e6a84; }
+    .check-label { display: inline-flex; align-items: center; gap: 7px; width: fit-content; min-height: 44px; font-size: .875rem; white-space: nowrap; cursor: pointer; user-select: none; }
+    input[type="checkbox"] { width: 19px; height: 19px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+    .filter-count { margin: 0; padding: 0 20px 10px; color: var(--muted); font-size: .875rem; }
+    .lessons { list-style: none; margin: 0; padding: 0; }
+    .lesson { display: grid; grid-template-columns: 48px minmax(0, 1fr) 78px 90px 89px; align-items: center; gap: 12px; min-height: 66px; padding: 8px 20px; border-top: 1px solid #efedf6; }
+    .lesson:last-child { border-radius: 0 0 17px 17px; }
+    .lesson:has(input:checked) { background: #faf8ff; }
+    .part-number { justify-self: start; padding: 4px 8px; border-radius: 6px; background: #f1edff; color: #5037a6; font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .lesson-title { line-height: 1.45; font-weight: 630; overflow-wrap: anywhere; }
+    .lesson-length { color: var(--muted); font-size: .875rem; text-align: right; font-variant-numeric: tabular-nums; }
+    .mark-done { justify-self: start; padding-inline: 5px; color: #3e3955; }
+    .mark-done:has(input:checked) { color: #4e329f; }
+    .watch-link { justify-self: end; display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; border-radius: 7px; font-size: .875rem; font-weight: 620; white-space: nowrap; }
+    .empty { margin: 0; padding: 35px 20px; border-top: 1px solid #efedf6; color: var(--muted); text-align: center; }
+    .footer-note { margin: 14px 0 0; color: var(--muted); font-size: .875rem; }
+
+    @media (max-width: 690px) {
+      .header-content, main { width: calc(100% - 32px); }
+      main { padding-top: 18px; }
+      .hero { min-height: 215px; }
+      .hero-art { width: 37%; opacity: .34; mask-image: linear-gradient(to right, transparent, black); }
+      .art-orbits { width: 150px; }
+      .art-chip { width: 92px; }
+      .chip-face { width: 54px; }
+      .stats { gap: 8px; margin-bottom: 20px; }
+      .stat { padding: 12px; }
+      .panel-header { padding-inline: 14px; }
+      .lesson { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 0 10px; padding: 11px 14px 3px; }
+      .lesson-length { grid-column: 3; }
+      .mark-done { grid-column: 2; padding-inline: 0; }
+      .watch-link { grid-column: 3; padding-inline: 0; }
+    }
+
+    @media (max-width: 440px) {
+      .header-content, main { width: calc(100% - 24px); }
+      .header-content { min-height: 58px; }
+      .hero { min-height: 200px; padding: 24px 18px; border-radius: 17px; }
+      .hero-art { width: 27%; opacity: .24; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px; }
+      .stat:first-child { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 10px; }
+      .stat:first-child .stat-value { margin-top: 0; }
+      .panel-header { align-items: stretch; flex-direction: column; gap: 9px; }
+      .filters { gap: 8px 12px; }
+      .search-field { flex: 1 1 130px; min-width: 0; }
+      #search { width: 100%; min-width: 0; }
+    }
+  </style>
+</head>
+<body data-sync="off">
+  <header class="site-header">
+    <div class="header-content">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>学习记录</div>
+      <a class="course-link" href="https://www.bilibili.com/video/BV1ps4y1d73V/" target="_blank" rel="noopener noreferrer">打开 B 站课程</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="course-title">
+      <div class="hero-copy">
+        <p class="course-series">王道计算机考研</p>
+        <h1 id="course-title">计算机组成原理</h1>
+        <p class="hero-description">勾选学完的分 P，累计课程学习时长。</p>
+        <p class="course-meta"><span id="course-count"></span><span id="course-duration"></span></p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbits"></div>
+        <div class="art-chip"><div class="chip-face"></div></div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="学习统计" aria-live="polite" aria-atomic="true">
+      <div class="stat">
+        <p class="stat-label">累计学习时长</p>
+        <p class="stat-value" id="studied-duration">0 秒</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">已完成分 P</p>
+        <p class="stat-value"><span id="completed-count">0</span> <span class="stat-total" id="count-total"></span></p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">完成进度</p>
+        <p class="stat-value" id="percent">0%</p>
+        <progress id="completion" value="0" aria-label="分 P 完成进度"></progress>
+      </div>
+    </section>
+    <p class="storage-warning" id="storage-warning" role="status" hidden>浏览器无法保存学习记录，本次修改只在当前页面有效。</p>
+    <section class="sync-panel" id="sync-panel" aria-label="GitHub 同步" hidden>
+      <p class="sync-summary"><strong>GitHub 同步</strong><span id="sync-status" role="status">正在读取本机进度…</span></p>
+      <button type="button" class="sync-button" id="sync-now">立即同步</button>
+    </section>
+
+    <section class="course-panel" aria-labelledby="lessons-heading">
+      <div class="panel-header">
+        <h2 id="lessons-heading">课程分 P</h2>
+        <div class="filters" role="group" aria-label="筛选课程">
+          <div class="search-field">
+            <input type="search" id="search" aria-label="搜索分 P 编号或标题" placeholder="搜索分 P 编号或标题" autocomplete="off">
+          </div>
+          <label class="check-label"><input type="checkbox" id="incomplete-only">只看未完成</label>
+        </div>
+      </div>
+      <p class="filter-count" id="filter-count" role="status" hidden></p>
+      <ol class="lessons" id="lessons" role="list"></ol>
+      <p class="empty" id="empty" hidden></p>
+    </section>
+    <p class="footer-note" id="footer-note">学习记录保存在当前浏览器。</p>
+    <noscript><p>请启用 JavaScript 后使用学习记录。</p></noscript>
+  </main>
+
+  <template id="lesson-template">
+    <li class="lesson">
+      <span class="part-number"></span>
+      <span class="lesson-title"></span>
+      <span class="lesson-length"></span>
+      <label class="check-label mark-done"><input type="checkbox"><span>学完</span></label>
+      <a class="watch-link" target="_blank" rel="noopener noreferrer">去 B 站观看</a>
+    </li>
+  </template>
+
+  <script>
+    const lessons = [
+      {"page":1,"title":"课程白嫖指南","seconds":277},
+      {"page":2,"title":"1.0_你好，我是计算机组成原理","seconds":627},
+      {"page":3,"title":"1.1_计算机的发展（408大纲已删）","seconds":1235},
+      {"page":4,"title":"1.2.1+1.2.2_计算机硬件的基本组成","seconds":933},
+      {"page":5,"title":"1.2.2_各个硬件的工作原理","seconds":2269},
+      {"page":6,"title":"1.2.3 计算机软件","seconds":743},
+      {"page":7,"title":"1.2.4 计算机系统的层次结构","seconds":543},
+      {"page":8,"title":"1.2.5 计算机系统的工作原理","seconds":249},
+      {"page":9,"title":"1.3_计算机的性能指标","seconds":1397},
+      {"page":10,"title":"2.1.1_进位计数制","seconds":2403},
+      {"page":11,"title":"2.1.2+2.1.3 定点数的编码表示","seconds":1951},
+      {"page":12,"title":"2.1.2+2.1.3（拓展）各种码的作用","seconds":1082},
+      {"page":13,"title":"2.1.4_1_C语言中的整数类型及类型转换","seconds":334},
+      {"page":14,"title":"2.1.4_2 零扩展、符号扩展","seconds":409},
+      {"page":15,"title":"2.2.0_1 逻辑门电路（数字电路基础补充）","seconds":1967},
+      {"page":16,"title":"2.2.0_2 多路选择器、三态门（数字电路基础补充）","seconds":449},
+      {"page":17,"title":"2.2.1_1 加法器","seconds":1363},
+      {"page":18,"title":"2.2.1_3 算数逻辑单元ALU","seconds":876},
+      {"page":19,"title":"2.2.2 定点数的移位运算","seconds":1181},
+      {"page":20,"title":"2.2.3_1 定点数的加减运算","seconds":1692},
+      {"page":21,"title":"2.2.3_2 无符号数的加减运算","seconds":969},
+      {"page":22,"title":"2.2.3_3 补码加减运算电路","seconds":894},
+      {"page":23,"title":"2.2.4_0 乘法除法运算复习说明（书课适配说明）","seconds":326},
+      {"page":24,"title":"2.2.4_1 无符号整数的乘法运算原理","seconds":2059},
+      {"page":25,"title":"2.2.4_2 带符号整数的乘法运算原理","seconds":2128},
+      {"page":26,"title":"2.2.4_3 计算机实现乘法运算的三种方式","seconds":947},
+      {"page":27,"title":"2.2.4_4 无符号整数的除法运算原理","seconds":2412},
+      {"page":28,"title":"2.2.4_5 带符号整数（补码）的除法运算原理","seconds":1131},
+      {"page":29,"title":"2.3.1_1 浮点数的表示_IEEE 754","seconds":1780},
+      {"page":30,"title":"2.3.1_2 浮点数的表示_IEEE 754（例题训练）","seconds":1013},
+      {"page":31,"title":"2.3.1_3 浮点数的表示范围、几种特殊状态（上）","seconds":1286},
+      {"page":32,"title":"2.3.1_4 浮点数的表示范围、几种特殊状态（下）","seconds":973},
+      {"page":33,"title":"2.3.2_1 浮点数的加减运算（类比十进制科学计数法）","seconds":667},
+      {"page":34,"title":"2.3.2_2 浮点数的加减运算（例题训练）","seconds":1293},
+      {"page":35,"title":"2.3.2_3 浮点数的加减运算（舍入问题）","seconds":1543},
+      {"page":36,"title":"2.3.2_4 浮点数的加减运算（溢出问题）","seconds":1000},
+      {"page":37,"title":"2.3.4_数据的存储和排列","seconds":649},
+      {"page":38,"title":"3.1_存储系统基本概念","seconds":1694},
+      {"page":39,"title":"3.2.0+3.2.3_主存储器的基本组成","seconds":1527},
+      {"page":40,"title":"3.2.1_SRAM和DRAM","seconds":1476},
+      {"page":41,"title":"3.2.2_只读存储器ROM","seconds":721},
+      {"page":42,"title":"3.2.4 双端口RAM和多模块存储器","seconds":1916},
+      {"page":43,"title":"3.3_主存储器与CPU的连接","seconds":2191},
+      {"page":44,"title":"3.4.1_磁盘存储器","seconds":2218},
+      {"page":45,"title":"3.4.2 固态硬盘","seconds":846},
+      {"page":46,"title":"3.5.1+3.5.2_Cache的基本原理","seconds":1587},
+      {"page":47,"title":"3.5.3_Cache和主存的映射方式","seconds":1318},
+      {"page":48,"title":"3.5.4_Cache替换算法","seconds":1575},
+      {"page":49,"title":"3.5.5_Cache写策略","seconds":663},
+      {"page":50,"title":"4.1.1+2+3_指令的基本格式","seconds":1387},
+      {"page":51,"title":"4.1.4_扩展操作码指令格式","seconds":820},
+      {"page":52,"title":"4.2.1_指令寻址","seconds":820},
+      {"page":53,"title":"4.2.2_1_数据寻址1","seconds":1284},
+      {"page":54,"title":"4.2.2_2_数据寻址2_偏移寻址","seconds":2490},
+      {"page":55,"title":"4.2.2_3_数据寻址3_堆栈寻址","seconds":544},
+      {"page":56,"title":"4.3.1_1_高级语言与机器级代码之间的对应","seconds":1661},
+      {"page":57,"title":"4.3.1_2_常用的x86汇编指令","seconds":874},
+      {"page":58,"title":"4.3.1_3_AT\u0026T格式和Intel格式","seconds":699},
+      {"page":59,"title":"4.3.2_选择语句的机器级表示","seconds":1430},
+      {"page":60,"title":"4.3.3_循环语句的机器级表示","seconds":732},
+      {"page":61,"title":"4.3.4_1_Call和ret指令（函数调用的机器级表示）","seconds":503},
+      {"page":62,"title":"4.3.4_2_如何访问栈帧(函数调用的机器级表示)","seconds":720},
+      {"page":63,"title":"4.3.4_3_如何切换栈帧(函数调用的机器级表示)","seconds":760},
+      {"page":64,"title":"4.3.4_4_如何传递参数和返回值(函数调用的机器级表示)","seconds":1340},
+      {"page":65,"title":"4.4_CISC和RISC","seconds":821},
+      {"page":66,"title":"5.0_回忆过去","seconds":384},
+      {"page":67,"title":"5.1_CPU的功能和基本结构","seconds":2000},
+      {"page":68,"title":"5.2_指令执行过程","seconds":2195},
+      {"page":69,"title":"5.3_1_数据通路-单总线结构","seconds":1770},
+      {"page":70,"title":"5.3_2_数据通路-专用通路结构","seconds":1264},
+      {"page":71,"title":"5.4.1_硬布线控制器","seconds":3431},
+      {"page":72,"title":"5.4.2_微程序控制器的基本原理","seconds":1769},
+      {"page":73,"title":"5.4.3_微指令的设计","seconds":1550},
+      {"page":74,"title":"5.4.4_微程序控制单元的设计","seconds":1097},
+      {"page":75,"title":"5.6_1_指令流水线的基本概念和性能指标","seconds":1131},
+      {"page":76,"title":"5.6_2_指令流水线的影响因素和分类","seconds":2905},
+      {"page":77,"title":"5.6_3_五段式指令流水线","seconds":1989},
+      {"page":78,"title":"5.7_1_多处理器系统的基本概念","seconds":1311},
+      {"page":79,"title":"5.7_2_硬件多线程","seconds":480},
+      {"page":80,"title":"6.1.1+6.1.3_总线概述","seconds":2157},
+      {"page":81,"title":"6.1.5_总线的性能指标","seconds":1071},
+      {"page":82,"title":"6.2_总线仲裁（408不考，简单了解即可）","seconds":1800},
+      {"page":83,"title":"6.2.1+6.2.3_总线操作和定时","seconds":1561},
+      {"page":84,"title":"6.3_总线标准（408不考，简单了解即可）","seconds":2503},
+      {"page":85,"title":"7.1.1+7.1.2_输入输出系统和IO控制方式","seconds":1953},
+      {"page":86,"title":"7.1.3_外部设备","seconds":1654},
+      {"page":87,"title":"7.2_IO接口","seconds":1614},
+      {"page":88,"title":"7.3.1_程序查询方式","seconds":1458},
+      {"page":89,"title":"7.3.2_1_中断的作用和原理","seconds":2623},
+      {"page":90,"title":"7.3.2_2_多重中断","seconds":1195},
+      {"page":91,"title":"7.3.2_3_程序中断方式","seconds":700},
+      {"page":92,"title":"7.3.3_DMA方式","seconds":1631}
+    ];
+    const courseUrl = "https://www.bilibili.com/video/BV1ps4y1d73V/";
+    const storagePrefix = "bili-study:BV1ps4y1d73V:";
+    const syncEnabled = document.body.dataset.sync === "on";
+    const syncStatus = document.getElementById("sync-status");
+    const completed = new Set();
+    const rows = new Map();
+    const lessonList = document.getElementById("lessons");
+    const lessonTemplate = document.getElementById("lesson-template");
+    const search = document.getElementById("search");
+    const incompleteOnly = document.getElementById("incomplete-only");
+    const empty = document.getElementById("empty");
+    const filterCount = document.getElementById("filter-count");
+    const progress = document.getElementById("completion");
+    const storageWarning = document.getElementById("storage-warning");
+    const syncDateFormat = new Intl.DateTimeFormat("zh-CN", {dateStyle: "short", timeStyle: "short"});
+    let apiQueue = Promise.resolve();
+    let localReady = false;
+
+    function formatDuration(seconds) {
+      const hours = Math.floor(seconds / 3600);
+      const minutes = Math.floor(seconds / 60) % 60;
+      const remainder = seconds % 60;
+      if (hours > 0) return `${hours} 小时 ${minutes} 分 ${remainder} 秒`;
+      if (minutes > 0) return `${minutes} 分 ${remainder} 秒`;
+      return `${remainder} 秒`;
+    }
+
+    function formatLessonLength(seconds) {
+      const minutes = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const remainder = String(seconds % 60).padStart(2, "0");
+      return `${minutes}:${remainder}`;
+    }
+
+    function updateStats() {
+      const seconds = lessons.reduce((total, lesson) => total + (completed.has(lesson.page) ? lesson.seconds : 0), 0);
+      document.getElementById("studied-duration").textContent = formatDuration(seconds);
+      document.getElementById("completed-count").textContent = completed.size;
+      document.getElementById("percent").textContent = `${(completed.size / lessons.length * 100).toFixed(1).replace(/\.0$/, "")}%`;
+      progress.value = completed.size;
+    }
+
+    function updateFilter() {
+      const query = search.value.normalize("NFKC").trim().toLowerCase();
+      const partMatch = /^(?:p\s*)?(\d+)$/.exec(query);
+      let visible = 0;
+      for (const lesson of lessons) {
+        const row = rows.get(lesson.page);
+        const matchesSearch = partMatch ? lesson.page === Number(partMatch[1]) : row.searchTitle.includes(query);
+        row.element.hidden = !matchesSearch || (incompleteOnly.checked && completed.has(lesson.page));
+        if (!row.element.hidden) visible += 1;
+      }
+      filterCount.hidden = !query && !incompleteOnly.checked;
+      filterCount.textContent = `显示 ${visible} 个分 P`;
+      empty.hidden = visible !== 0;
+      empty.textContent = query ? "没有符合筛选条件的分 P。" : "所有分 P 都已学完。";
+    }
+
+    function showCompletion(page, checked) {
+      if (checked) completed.add(page);
+      else completed.delete(page);
+      const row = rows.get(page);
+      row.checkbox.checked = checked;
+      row.status.textContent = checked ? "已学完" : "学完";
+    }
+
+    function recordCompletion(page, checked) {
+      showCompletion(page, checked);
+      try {
+        if (checked) localStorage.setItem(`${storagePrefix}${page}`, "1");
+        else localStorage.removeItem(`${storagePrefix}${page}`);
+      } catch {
+        storageWarning.hidden = false;
+      }
+      updateStats();
+      updateFilter();
+    }
+
+    function applyServerProgress(state) {
+      const serverCompleted = new Set(state.completed);
+      let changed = false;
+      for (const [page, row] of rows) {
+        const checked = serverCompleted.has(page);
+        if (checked !== completed.has(page)) {
+          changed = true;
+          showCompletion(page, checked);
+        } else {
+          row.checkbox.checked = checked;
+        }
+        row.checkbox.disabled = false;
+      }
+      if (changed) {
+        updateStats();
+        updateFilter();
+      }
+      localReady = true;
+
+      let message;
+      if (state.syncing) message = "正在同步…";
+      else if (state.error) message = state.error;
+      else if (state.lastSynced) message = `上次同步 ${syncDateFormat.format(new Date(state.lastSynced))}`;
+      else message = "等待首次同步";
+      if (state.pending > 0) message = `${state.pending} 项待同步 · ${message}`;
+      if (syncStatus.textContent !== message) syncStatus.textContent = message;
+    }
+
+    function requestProgress(path, options) {
+      const request = apiQueue.then(async () => {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 5000);
+        try {
+          const response = await fetch(path, {...options, signal: controller.signal, cache: "no-store"});
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          applyServerProgress(await response.json());
+        } finally {
+          clearTimeout(timeout);
+        }
+      });
+      apiQueue = request.catch(() => {});
+      return request;
+    }
+
+    function refreshProgress() {
+      requestProgress("/api/progress").catch(() => {
+        syncStatus.textContent = "暂时无法连接本机学习服务。";
+      });
+    }
+
+    function syncNow() {
+      requestProgress("/api/sync", {method: "POST"}).catch(() => {
+        syncStatus.textContent = "暂时无法连接本机学习服务。";
+      });
+    }
+
+    const fragment = document.createDocumentFragment();
+    for (const lesson of lessons) {
+      const row = lessonTemplate.content.firstElementChild.cloneNode(true);
+      const part = `P${String(lesson.page).padStart(2, "0")}`;
+      const checkbox = row.querySelector("input");
+      const watchLink = row.querySelector("a");
+      const length = row.querySelector(".lesson-length");
+      row.querySelector(".part-number").textContent = part;
+      row.querySelector(".lesson-title").textContent = lesson.title;
+      length.textContent = formatLessonLength(lesson.seconds);
+      length.setAttribute("aria-label", formatDuration(lesson.seconds));
+      checkbox.setAttribute("aria-label", `学完 ${part} ${lesson.title}`);
+      watchLink.href = `${courseUrl}?p=${lesson.page}`;
+      watchLink.setAttribute("aria-label", `去 B 站观看 ${part} ${lesson.title}（新标签页）`);
+      rows.set(lesson.page, {
+        element: row,
+        checkbox,
+        status: row.querySelector(".mark-done span"),
+        searchTitle: lesson.title.normalize("NFKC").toLowerCase()
+      });
+      if (syncEnabled) {
+        checkbox.disabled = true;
+      } else {
+        try {
+          showCompletion(lesson.page, localStorage.getItem(`${storagePrefix}${lesson.page}`) === "1");
+        } catch {
+          storageWarning.hidden = false;
+        }
+      }
+      checkbox.addEventListener("change", async () => {
+        const wasFocused = document.activeElement === checkbox;
+        if (syncEnabled && localReady) {
+          const edit = {id: crypto.randomUUID(), page: lesson.page, completed: checkbox.checked};
+          try {
+            await requestProgress("/api/progress", {
+              method: "POST",
+              headers: {"Content-Type": "application/json"},
+              body: JSON.stringify(edit)
+            });
+            storageWarning.hidden = true;
+          } catch {
+            checkbox.checked = completed.has(lesson.page);
+            storageWarning.textContent = "这次修改未能确认保存，请检查本机学习服务后重试。";
+            storageWarning.hidden = false;
+            return;
+          }
+        } else if (!syncEnabled) {
+          recordCompletion(lesson.page, checkbox.checked);
+        }
+        if (wasFocused && row.hidden) {
+          const visibleRows = Array.from(rows.values()).filter(item => !item.element.hidden);
+          const next = visibleRows.find(item => row.compareDocumentPosition(item.element) & Node.DOCUMENT_POSITION_FOLLOWING);
+          (next?.checkbox ?? visibleRows.at(-1)?.checkbox ?? incompleteOnly).focus();
+        }
+      });
+      fragment.append(row);
+    }
+    lessonList.append(fragment);
+
+    document.getElementById("course-count").textContent = `${lessons.length} 个分 P`;
+    document.getElementById("course-duration").textContent = `总片长 ${formatDuration(lessons.reduce((total, lesson) => total + lesson.seconds, 0))}`;
+    document.getElementById("count-total").textContent = `/ ${lessons.length}`;
+    progress.max = lessons.length;
+    search.addEventListener("input", updateFilter);
+    incompleteOnly.addEventListener("change", updateFilter);
+    if (syncEnabled) {
+      document.getElementById("sync-panel").hidden = false;
+      document.getElementById("footer-note").textContent = "学习记录先保存在这台电脑，再同步到 GitHub 私有仓库。";
+      document.getElementById("sync-now").addEventListener("click", syncNow);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) syncNow();
+      });
+      window.addEventListener("pageshow", event => {
+        if (event.persisted) syncNow();
+      });
+      setInterval(() => {
+        if (!document.hidden) refreshProgress();
+      }, 2500);
+      setInterval(() => {
+        if (!document.hidden) syncNow();
+      }, 60000);
+      syncNow();
+    } else {
+      window.addEventListener("storage", event => {
+        if (event.key === null) {
+          for (const page of rows.keys()) showCompletion(page, false);
+        } else if (event.key.startsWith(storagePrefix)) {
+          const page = Number(event.key.slice(storagePrefix.length));
+          if (!rows.has(page)) return;
+          showCompletion(page, event.newValue === "1");
+        } else {
+          return;
+        }
+        updateStats();
+        updateFilter();
+      });
+    }
+    updateStats();
+    updateFilter();
+  </script>
+</body>
+</html>
