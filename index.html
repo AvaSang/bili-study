@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7fc">
-  <title>计算机组成原理 · 学习记录</title>
+  <title>操作系统 · 学习记录</title>
   <style>
     :root {
       color-scheme: light;
@@ -171,7 +171,7 @@
   <header class="site-header">
     <div class="header-content">
       <div class="brand"><span class="brand-mark" aria-hidden="true"></span>学习记录</div>
-      <a class="course-link" href="https://www.bilibili.com/video/BV1ps4y1d73V/" target="_blank" rel="noopener noreferrer">打开 B 站课程</a>
+      <a class="course-link" href="https://www.bilibili.com/video/BV1YE411D7nH/" target="_blank" rel="noopener noreferrer">打开 B 站课程</a>
     </div>
   </header>
 
@@ -179,7 +179,7 @@
     <section class="hero" aria-labelledby="course-title">
       <div class="hero-copy">
         <p class="course-series">王道计算机考研</p>
-        <h1 id="course-title">计算机组成原理</h1>
+        <h1 id="course-title">操作系统</h1>
         <p class="hero-description">勾选学完的分 P，累计课程学习时长。</p>
         <p class="course-meta"><span id="course-count"></span><span id="course-duration"></span></p>
       </div>
@@ -240,101 +240,96 @@
 
   <script>
     const lessons = [
-      {"page":1,"title":"课程白嫖指南","seconds":277},
-      {"page":2,"title":"1.0_你好，我是计算机组成原理","seconds":627},
-      {"page":3,"title":"1.1_计算机的发展（408大纲已删）","seconds":1235},
-      {"page":4,"title":"1.2.1+1.2.2_计算机硬件的基本组成","seconds":933},
-      {"page":5,"title":"1.2.2_各个硬件的工作原理","seconds":2269},
-      {"page":6,"title":"1.2.3 计算机软件","seconds":743},
-      {"page":7,"title":"1.2.4 计算机系统的层次结构","seconds":543},
-      {"page":8,"title":"1.2.5 计算机系统的工作原理","seconds":249},
-      {"page":9,"title":"1.3_计算机的性能指标","seconds":1397},
-      {"page":10,"title":"2.1.1_进位计数制","seconds":2403},
-      {"page":11,"title":"2.1.2+2.1.3 定点数的编码表示","seconds":1951},
-      {"page":12,"title":"2.1.2+2.1.3（拓展）各种码的作用","seconds":1082},
-      {"page":13,"title":"2.1.4_1_C语言中的整数类型及类型转换","seconds":334},
-      {"page":14,"title":"2.1.4_2 零扩展、符号扩展","seconds":409},
-      {"page":15,"title":"2.2.0_1 逻辑门电路（数字电路基础补充）","seconds":1967},
-      {"page":16,"title":"2.2.0_2 多路选择器、三态门（数字电路基础补充）","seconds":449},
-      {"page":17,"title":"2.2.1_1 加法器","seconds":1363},
-      {"page":18,"title":"2.2.1_3 算数逻辑单元ALU","seconds":876},
-      {"page":19,"title":"2.2.2 定点数的移位运算","seconds":1181},
-      {"page":20,"title":"2.2.3_1 定点数的加减运算","seconds":1692},
-      {"page":21,"title":"2.2.3_2 无符号数的加减运算","seconds":969},
-      {"page":22,"title":"2.2.3_3 补码加减运算电路","seconds":894},
-      {"page":23,"title":"2.2.4_0 乘法除法运算复习说明（书课适配说明）","seconds":326},
-      {"page":24,"title":"2.2.4_1 无符号整数的乘法运算原理","seconds":2059},
-      {"page":25,"title":"2.2.4_2 带符号整数的乘法运算原理","seconds":2128},
-      {"page":26,"title":"2.2.4_3 计算机实现乘法运算的三种方式","seconds":947},
-      {"page":27,"title":"2.2.4_4 无符号整数的除法运算原理","seconds":2412},
-      {"page":28,"title":"2.2.4_5 带符号整数（补码）的除法运算原理","seconds":1131},
-      {"page":29,"title":"2.3.1_1 浮点数的表示_IEEE 754","seconds":1780},
-      {"page":30,"title":"2.3.1_2 浮点数的表示_IEEE 754（例题训练）","seconds":1013},
-      {"page":31,"title":"2.3.1_3 浮点数的表示范围、几种特殊状态（上）","seconds":1286},
-      {"page":32,"title":"2.3.1_4 浮点数的表示范围、几种特殊状态（下）","seconds":973},
-      {"page":33,"title":"2.3.2_1 浮点数的加减运算（类比十进制科学计数法）","seconds":667},
-      {"page":34,"title":"2.3.2_2 浮点数的加减运算（例题训练）","seconds":1293},
-      {"page":35,"title":"2.3.2_3 浮点数的加减运算（舍入问题）","seconds":1543},
-      {"page":36,"title":"2.3.2_4 浮点数的加减运算（溢出问题）","seconds":1000},
-      {"page":37,"title":"2.3.4_数据的存储和排列","seconds":649},
-      {"page":38,"title":"3.1_存储系统基本概念","seconds":1694},
-      {"page":39,"title":"3.2.0+3.2.3_主存储器的基本组成","seconds":1527},
-      {"page":40,"title":"3.2.1_SRAM和DRAM","seconds":1476},
-      {"page":41,"title":"3.2.2_只读存储器ROM","seconds":721},
-      {"page":42,"title":"3.2.4 双端口RAM和多模块存储器","seconds":1916},
-      {"page":43,"title":"3.3_主存储器与CPU的连接","seconds":2191},
-      {"page":44,"title":"3.4.1_磁盘存储器","seconds":2218},
-      {"page":45,"title":"3.4.2 固态硬盘","seconds":846},
-      {"page":46,"title":"3.5.1+3.5.2_Cache的基本原理","seconds":1587},
-      {"page":47,"title":"3.5.3_Cache和主存的映射方式","seconds":1318},
-      {"page":48,"title":"3.5.4_Cache替换算法","seconds":1575},
-      {"page":49,"title":"3.5.5_Cache写策略","seconds":663},
-      {"page":50,"title":"4.1.1+2+3_指令的基本格式","seconds":1387},
-      {"page":51,"title":"4.1.4_扩展操作码指令格式","seconds":820},
-      {"page":52,"title":"4.2.1_指令寻址","seconds":820},
-      {"page":53,"title":"4.2.2_1_数据寻址1","seconds":1284},
-      {"page":54,"title":"4.2.2_2_数据寻址2_偏移寻址","seconds":2490},
-      {"page":55,"title":"4.2.2_3_数据寻址3_堆栈寻址","seconds":544},
-      {"page":56,"title":"4.3.1_1_高级语言与机器级代码之间的对应","seconds":1661},
-      {"page":57,"title":"4.3.1_2_常用的x86汇编指令","seconds":874},
-      {"page":58,"title":"4.3.1_3_AT\u0026T格式和Intel格式","seconds":699},
-      {"page":59,"title":"4.3.2_选择语句的机器级表示","seconds":1430},
-      {"page":60,"title":"4.3.3_循环语句的机器级表示","seconds":732},
-      {"page":61,"title":"4.3.4_1_Call和ret指令（函数调用的机器级表示）","seconds":503},
-      {"page":62,"title":"4.3.4_2_如何访问栈帧(函数调用的机器级表示)","seconds":720},
-      {"page":63,"title":"4.3.4_3_如何切换栈帧(函数调用的机器级表示)","seconds":760},
-      {"page":64,"title":"4.3.4_4_如何传递参数和返回值(函数调用的机器级表示)","seconds":1340},
-      {"page":65,"title":"4.4_CISC和RISC","seconds":821},
-      {"page":66,"title":"5.0_回忆过去","seconds":384},
-      {"page":67,"title":"5.1_CPU的功能和基本结构","seconds":2000},
-      {"page":68,"title":"5.2_指令执行过程","seconds":2195},
-      {"page":69,"title":"5.3_1_数据通路-单总线结构","seconds":1770},
-      {"page":70,"title":"5.3_2_数据通路-专用通路结构","seconds":1264},
-      {"page":71,"title":"5.4.1_硬布线控制器","seconds":3431},
-      {"page":72,"title":"5.4.2_微程序控制器的基本原理","seconds":1769},
-      {"page":73,"title":"5.4.3_微指令的设计","seconds":1550},
-      {"page":74,"title":"5.4.4_微程序控制单元的设计","seconds":1097},
-      {"page":75,"title":"5.6_1_指令流水线的基本概念和性能指标","seconds":1131},
-      {"page":76,"title":"5.6_2_指令流水线的影响因素和分类","seconds":2905},
-      {"page":77,"title":"5.6_3_五段式指令流水线","seconds":1989},
-      {"page":78,"title":"5.7_1_多处理器系统的基本概念","seconds":1311},
-      {"page":79,"title":"5.7_2_硬件多线程","seconds":480},
-      {"page":80,"title":"6.1.1+6.1.3_总线概述","seconds":2157},
-      {"page":81,"title":"6.1.5_总线的性能指标","seconds":1071},
-      {"page":82,"title":"6.2_总线仲裁（408不考，简单了解即可）","seconds":1800},
-      {"page":83,"title":"6.2.1+6.2.3_总线操作和定时","seconds":1561},
-      {"page":84,"title":"6.3_总线标准（408不考，简单了解即可）","seconds":2503},
-      {"page":85,"title":"7.1.1+7.1.2_输入输出系统和IO控制方式","seconds":1953},
-      {"page":86,"title":"7.1.3_外部设备","seconds":1654},
-      {"page":87,"title":"7.2_IO接口","seconds":1614},
-      {"page":88,"title":"7.3.1_程序查询方式","seconds":1458},
-      {"page":89,"title":"7.3.2_1_中断的作用和原理","seconds":2623},
-      {"page":90,"title":"7.3.2_2_多重中断","seconds":1195},
-      {"page":91,"title":"7.3.2_3_程序中断方式","seconds":700},
-      {"page":92,"title":"7.3.3_DMA方式","seconds":1631}
+      {"page":1,"title":"0.0 课程白嫖指南","seconds":277},
+      {"page":2,"title":"1.1.1+1.1.2 操作系统的概念、功能和目标","seconds":1218},
+      {"page":3,"title":"1.1.3 操作系统的特征","seconds":1116},
+      {"page":4,"title":"1.2 操作系统的发展与分类","seconds":647},
+      {"page":5,"title":"1.3.1_操作系统的运行机制","seconds":853},
+      {"page":6,"title":"1.3.2_中断和异常","seconds":923},
+      {"page":7,"title":"1.3.3_系统调用","seconds":703},
+      {"page":8,"title":"1.4_操作系统体系结构（上）","seconds":445},
+      {"page":9,"title":"1.4_操作系统体系结构（下）","seconds":1279},
+      {"page":10,"title":"1.5_操作系统引导","seconds":507},
+      {"page":11,"title":"1.6_虚拟机","seconds":1199},
+      {"page":12,"title":"2.1.1+2.1.2_进程的概念、组成、特征","seconds":1145},
+      {"page":13,"title":"2.1.3_进程的状态与转换","seconds":863},
+      {"page":14,"title":"2.1.4_进程控制","seconds":1696},
+      {"page":15,"title":"2.1.5_1 进程通信","seconds":2236},
+      {"page":16,"title":"2.1.5_2 信号","seconds":1601},
+      {"page":17,"title":"2.1.6_1 线程的概念与特点","seconds":634},
+      {"page":18,"title":"2.1.6_2 线程的实现方式和多线程模型","seconds":1066},
+      {"page":19,"title":"2.1.6_3 线程的状态与转换","seconds":373},
+      {"page":20,"title":"2.2.1 调度的概念、层次","seconds":768},
+      {"page":21,"title":"2.2.2_1+2.2.4进程调度的时机、切换与过程、方式","seconds":878},
+      {"page":22,"title":"2.2.2_2 调度器和闲逛进程","seconds":353},
+      {"page":23,"title":"2.2.3 调度的目标（调度算法的评价指标）","seconds":644},
+      {"page":24,"title":"2.2.5_1 调度算法：先来先服务、最短作业优先、最高响应比优先","seconds":2036},
+      {"page":25,"title":"2.2.5_2 调度算法：时间片轮转、优先级、多级反馈队列","seconds":2469},
+      {"page":26,"title":"2.2.5_3 调度算法：多级队列调度算法","seconds":248},
+      {"page":27,"title":"2.2.6 多处理机调度","seconds":1067},
+      {"page":28,"title":"2.3.1 同步与互斥的基本概念","seconds":771},
+      {"page":29,"title":"2.3.2_1 进程互斥的软件实现方法","seconds":1789},
+      {"page":30,"title":"2.3.2_2 进程互斥的硬件实现方法","seconds":660},
+      {"page":31,"title":"2.3.3_互斥锁","seconds":201},
+      {"page":32,"title":"2.3.4_1 信号量机制","seconds":1654},
+      {"page":33,"title":"2.3.4_2 用信号量实现进程互斥、同步、前驱关系","seconds":1160},
+      {"page":34,"title":"2.3.5_1_1 生产者-消费者问题","seconds":971},
+      {"page":35,"title":"2.3.5_1_2 多生产者-多消费者问题","seconds":1104},
+      {"page":36,"title":"2.3.5_2 读者-写者问题","seconds":1537},
+      {"page":37,"title":"2.3.5_3 哲学家进餐问题","seconds":901},
+      {"page":38,"title":"2.3.6 管程","seconds":1215},
+      {"page":39,"title":"2.4.1 死锁的概念","seconds":1023},
+      {"page":40,"title":"2.4.2 死锁的处理策略—预防死锁","seconds":946},
+      {"page":41,"title":"2.4.3 死锁的处理策略—避免死锁","seconds":1237},
+      {"page":42,"title":"2.4.4 死锁的处理策略—检测和解除","seconds":847},
+      {"page":43,"title":"3.1.1_1 内存的基础知识","seconds":1951},
+      {"page":44,"title":"3.1.1_2 内存管理的概念","seconds":573},
+      {"page":45,"title":"3.1.1_3 进程的内存映像","seconds":629},
+      {"page":46,"title":"3.1.1_4 (选修）覆盖与交换","seconds":863},
+      {"page":47,"title":"3.1.2_1 连续分配管理方式","seconds":1533},
+      {"page":48,"title":"3.1.2_2 动态分区分配算法","seconds":1003},
+      {"page":49,"title":"3.1.3_1 基本分页存储管理的概念","seconds":1312},
+      {"page":50,"title":"3.1.3_2 基本地址变换机构","seconds":1113},
+      {"page":51,"title":"3.1.3_3 具有快表的地址变换机构","seconds":1238},
+      {"page":52,"title":"3.1.3_4 两级页表","seconds":1055},
+      {"page":53,"title":"3.1.4 基本分段存储管理方式","seconds":1543},
+      {"page":54,"title":"3.1.5 段页式管理方式","seconds":871},
+      {"page":55,"title":"3.2.1 虚拟内存的基本概念","seconds":807},
+      {"page":56,"title":"3.2.2 请求分页管理方式","seconds":1040},
+      {"page":57,"title":"3.2.4 页面置换算法","seconds":1607},
+      {"page":58,"title":"3.2.5+3.2.3 页面分配策略","seconds":1243},
+      {"page":59,"title":"3.2.7 内存映射文件","seconds":542},
+      {"page":60,"title":"4.1_1_初识文件管理","seconds":1313},
+      {"page":61,"title":"4.1_2_⽂件的逻辑结构","seconds":1468},
+      {"page":62,"title":"4.1_3_⽂件⽬录","seconds":1444},
+      {"page":63,"title":"4.1_4_⽂件的物理结构（上）","seconds":1409},
+      {"page":64,"title":"4.1_4_⽂件的物理结构（下）","seconds":1460},
+      {"page":65,"title":"4.1_5_逻辑结构VS物理结构","seconds":1388},
+      {"page":66,"title":"4.1_6_⽂件存储空间管理","seconds":1762},
+      {"page":67,"title":"4.1_7_文件的基本操作","seconds":1000},
+      {"page":68,"title":"4.1_8_文件共享","seconds":605},
+      {"page":69,"title":"4.1_9_⽂件保护","seconds":844},
+      {"page":70,"title":"4.3_1_文件系统的层次结构","seconds":442},
+      {"page":71,"title":"4.3_2_文件系统布局","seconds":641},
+      {"page":72,"title":"4.3_4_虚拟文件系统","seconds":914},
+      {"page":73,"title":"5.1_1_I-O设备的概念和分类","seconds":436},
+      {"page":74,"title":"5.1.2_I-O控制器","seconds":853},
+      {"page":75,"title":"5.1_3_IO控制方式","seconds":1784},
+      {"page":76,"title":"5.1_4_I-O软件层次结构","seconds":1031},
+      {"page":77,"title":"5.1_5_输入输出应用程序接口和驱动程序接口","seconds":1211},
+      {"page":78,"title":"5.2_1_IO核心子系统","seconds":269},
+      {"page":79,"title":"5.2_2_假脱机技术","seconds":721},
+      {"page":80,"title":"5.2_3_设备的分配与回收","seconds":1252},
+      {"page":81,"title":"5.2_4_缓冲区管理","seconds":1357},
+      {"page":82,"title":"5.3_1_磁盘的结构","seconds":573},
+      {"page":83,"title":"5.3_2_磁盘的管理","seconds":568},
+      {"page":84,"title":"5.3_3_磁盘调度算法","seconds":1463},
+      {"page":85,"title":"5.3_3_减少磁盘延迟时间的方法","seconds":896},
+      {"page":86,"title":"5.3.4 固态硬盘","seconds":846}
     ];
-    const courseUrl = "https://www.bilibili.com/video/BV1ps4y1d73V/";
-    const storagePrefix = "bili-study:BV1ps4y1d73V:";
+    const courseUrl = document.querySelector(".course-link").href;
+    const courseId = new URL(courseUrl).pathname.split("/")[2];
+    const storagePrefix = `bili-study:${courseId}:`;
     const syncEnabled = document.body.dataset.sync === "on";
     const syncStatus = document.getElementById("sync-status");
     const completed = new Set();
@@ -443,7 +438,7 @@
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 5000);
         try {
-          const response = await fetch(path, {...options, signal: controller.signal, cache: "no-store"});
+          const response = await fetch(`/api/${courseId}/${path}`, {...options, signal: controller.signal, cache: "no-store"});
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
           applyServerProgress(await response.json());
         } finally {
@@ -455,13 +450,13 @@
     }
 
     function refreshProgress() {
-      requestProgress("/api/progress").catch(() => {
+      requestProgress("progress").catch(() => {
         syncStatus.textContent = "暂时无法连接本机学习服务。";
       });
     }
 
     function syncNow() {
-      requestProgress("/api/sync", {method: "POST"}).catch(() => {
+      requestProgress("sync", {method: "POST"}).catch(() => {
         syncStatus.textContent = "暂时无法连接本机学习服务。";
       });
     }
@@ -500,7 +495,7 @@
         if (syncEnabled && localReady) {
           const edit = {id: crypto.randomUUID(), page: lesson.page, completed: checkbox.checked};
           try {
-            await requestProgress("/api/progress", {
+            await requestProgress("progress", {
               method: "POST",
               headers: {"Content-Type": "application/json"},
               body: JSON.stringify(edit)

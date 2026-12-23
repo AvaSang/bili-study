@@ -11,9 +11,10 @@ import time
 
 
 ROOT = Path(__file__).resolve().parent
-COURSE = "BV1ps4y1d73V"
-REMOTE_BRANCH = "refs/heads/study-progress"
-LOCAL_REF = "refs/bili-study/progress"
+COURSE = "BV1YE411D7nH"
+PAGE_COUNT = 86
+REMOTE_BRANCH = f"refs/heads/study-progress-{COURSE}"
+LOCAL_REF = f"refs/bili-study/progress-{COURSE}"
 PROGRESS_FILE = "progress.json"
 EDIT_ID = re.compile(r"[0-9a-f-]{36}")
 
@@ -22,12 +23,16 @@ class SyncError(Exception):
     pass
 
 
+class MissingBranch(SyncError):
+    pass
+
+
 def encode_json(data):
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8") + b"\n"
 
 
 def valid_page(page):
-    return type(page) is int and 1 <= page <= 92
+    return type(page) is int and 1 <= page <= PAGE_COUNT
 
 
 def valid_edit(edit):
@@ -91,19 +96,23 @@ class GitProgress:
             if any(term in details for term in ("authentication", "permission denied", "repository not found", "terminal prompts disabled", "403", "401")):
                 raise SyncError("无法访问 GitHub 仓库。请检查 Git 登录和仓库权限。")
             if "couldn't find remote ref" in details:
-                raise SyncError("找不到进度分支，请先运行 python server.py --init-progress。")
+                raise MissingBranch("找不到本课程的进度分支。")
             if "not a git repository" in details or "does not appear to be a git repository" in details:
                 raise SyncError("找不到 Git 仓库或 origin，请从 GitHub 克隆项目后运行。")
             raise SyncError("Git 同步失败。请检查网络和 origin，稍后会自动重试。")
         return result
 
     def fetch(self):
-        self.git("fetch", "--no-tags", "--no-write-fetch-head", "origin", f"{REMOTE_BRANCH}:{LOCAL_REF}")
+        try:
+            self.git("fetch", "--no-tags", "--no-write-fetch-head", "origin", f"{REMOTE_BRANCH}:{LOCAL_REF}")
+        except MissingBranch:
+            # A new course gets its own branch on the first edit.
+            return None, {"version": 1, "course": COURSE, "completed": [], "applied": []}
         parent = self.git("rev-parse", LOCAL_REF).stdout.decode("ascii").strip()
         try:
             progress = parse_progress(self.git("show", f"{parent}:{PROGRESS_FILE}").stdout)
         except (ValueError, SyncError) as error:
-            raise SyncError("GitHub 上的进度文件无法读取，请检查 study-progress 分支。") from error
+            raise SyncError(f"GitHub 上的进度文件无法读取，请检查 study-progress-{COURSE} 分支。") from error
         return parent, progress
 
     def push(self, progress, parent=None):
@@ -120,10 +129,11 @@ class GitProgress:
         raise SyncError("GitHub 拒绝了进度更新。请检查网络、仓库写权限和分支规则。")
 
     def initialize(self):
-        exists = self.git("ls-remote", "--exit-code", "--heads", "origin", REMOTE_BRANCH, accepted=(0, 2))
-        if exists.returncode == 2:
-            self.push({"version": 1, "course": COURSE, "completed": [], "applied": []})
-        self.fetch()
+        parent, progress = self.fetch()
+        if parent is None and not self.push(progress):
+            parent, _ = self.fetch()
+            if parent is None:
+                raise SyncError("进度分支初始化失败，请重试。")
 
     def sync(self, edits):
         for _ in range(3):
@@ -141,7 +151,7 @@ class GitProgress:
 
 class StudyState:
     def __init__(self, directory, remote):
-        self.file = directory / ".study-data" / "state.json"
+        self.file = directory / ".study-data" / f"state-{COURSE}.json"
         self.remote = remote
         self.condition = threading.Condition()
         self.due = None
@@ -233,6 +243,7 @@ class StudyState:
 def make_handler(study, html, port):
     host = f"127.0.0.1:{port}"
     origin = f"http://{host}"
+    api = f"/api/{COURSE}"
 
     class Handler(BaseHTTPRequestHandler):
         def send(self, status, body, content_type="application/json; charset=utf-8"):
@@ -250,7 +261,7 @@ def make_handler(study, html, port):
                 self.send_error(403)
             elif self.path in ("/", "/index.html"):
                 self.send(200, html, "text/html; charset=utf-8")
-            elif self.path == "/api/progress":
+            elif self.path == f"{api}/progress":
                 self.send(200, encode_json(study.snapshot()))
             elif self.path == "/favicon.ico":
                 self.send(204, b"")
@@ -263,10 +274,10 @@ def make_handler(study, html, port):
             if self.headers.get("Host") != host or self.headers.get("Origin") != origin:
                 self.send_error(403)
                 return
-            if self.path == "/api/sync":
+            if self.path == f"{api}/sync":
                 self.send(200, encode_json(study.request_sync()))
                 return
-            if self.path != "/api/progress":
+            if self.path != f"{api}/progress":
                 self.send_error(404)
                 return
             try:
